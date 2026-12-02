@@ -67,7 +67,14 @@
   function toMarkdown(value, escapeText = text => text) {
     return parse(value).map(token => token.type === 'math' ? token.raw : escapeText(token.value)).join('').trim();
   }
-  const api = { parse, render, toMarkdown };
+  function hoverWidth(value) {
+    const source = String(value || '').trim();
+    let units = 0;
+    for (const char of source) units += char === '\n' ? 4 : /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/.test(char) ? 1 : 0.55;
+    const width = units <= 28 ? 240 : units <= 90 ? 320 : units <= 220 ? 380 : 420;
+    return parse(source).some(token => token.display) ? Math.max(320, width) : width;
+  }
+  const api = { parse, render, toMarkdown, hoverWidth };
   root.PageTintComments = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

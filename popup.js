@@ -2,7 +2,6 @@
 const C = globalThis.PageTint;
 const A = globalThis.PageTintActivation;
 const $ = selector => document.querySelector(selector);
-let deleting = false;
 let controlsBusy = false, exporting = false, pageEnabled = false, siteHostname = null, activationRevision = 0;
 function status(message, kind = 'info') { $('#status').textContent = message; $('#status').dataset.kind = kind; }
 async function run(fn) { try { await fn(); } catch (error) { status('操作失败：' + error.message, 'error'); } }
@@ -79,43 +78,6 @@ async function load() {
   const records = await chrome.storage.local.get(null);
   const preferences = C.normalizePreferences(records[C.PREFERENCES]);
   document.querySelectorAll('[data-shortcut-label]').forEach(label => { label.textContent = preferences.shortcuts[label.dataset.shortcutLabel]; });
-  const pages = C.groupPages(records);
-  $('#summary').textContent = `已保存 ${pages.length} 个页面 · ${pages.reduce((sum, page) => sum + page.comments, 0)} 条批注`;
-  $('#delete-help').hidden = !pages.length;
-  $('#pages').replaceChildren();
-  if (!pages.length) {
-    const empty = document.createElement('div'); empty.className = 'empty';
-    const title = document.createElement('strong'); title.textContent = '还没有标记过的页面';
-    const help = document.createElement('p'); help.textContent = '打开文章，选中文字后高亮、加粗或添加批注即可保存。';
-    empty.append(title, help);
-    $('#pages').append(empty);
-  }
-  for (const page of pages) {
-    const row = document.createElement('article'); row.className = 'page';
-    const link = document.createElement('a'); link.href = page.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = page.title;
-    link.title = page.title;
-    const url = document.createElement('p'); url.className = 'url'; url.textContent = page.url;
-    url.title = page.url;
-    const meta = document.createElement('p'); meta.className = 'meta';
-    const date = new Date(page.updatedAt), recency = Number.isNaN(date.getTime()) ? '已保存在本机' : '最近编辑：' + date.toLocaleString();
-    meta.textContent = (page.comments ? `${page.comments} 条批注 · ` : '') + recency;
-    const remove = document.createElement('button'); remove.className = 'delete-page'; remove.textContent = '删除'; remove.disabled = deleting;
-    remove.setAttribute('aria-label', '删除页面数据：' + page.title);
-    remove.title = '删除该页全部编辑数据，无法撤销';
-    remove.onclick = () => run(async () => {
-      if (deleting) return;
-      deleting = true;
-      try {
-        await load();
-        // Re-read so marks added since opening the popup are included in this page operation.
-        const current = C.groupPages(await chrome.storage.local.get(null)).find(p => p.url === page.url);
-        if (current) await chrome.storage.local.remove(current.keys);
-        status('已删除该页面的全部编辑数据。', 'success');
-      } finally { deleting = false; await load(); }
-    });
-    const bottom = document.createElement('div'); bottom.className = 'page-bottom'; bottom.append(meta, remove);
-    row.append(link, url, bottom); $('#pages').append(row);
-  }
   await loadActivation(records);
 }
 chrome.storage.onChanged.addListener((_, area) => { if (area === 'local') run(load); });

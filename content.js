@@ -13,15 +13,16 @@
     *{box-sizing:border-box}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #c8d7df;border-radius:7px;background:#fff;color:#203346;padding:6px 10px;transition:background-color .15s,border-color .15s,box-shadow .15s}button:hover{background:#e8f3f5}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #087e8b;outline-offset:2px}
     [hidden]{display:none!important}.toolbar,.toast{pointer-events:auto;background:#fff;box-shadow:0 12px 36px #20334624,0 2px 8px #20334612;border:1px solid #d3e0e3}
     .toolbar{position:fixed;display:flex;gap:9px;padding:10px;border-radius:12px;width:356px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;flex-wrap:wrap;align-items:center}.actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%;padding:3px;background:#f1f5f5;border:1px solid #e1e9ea;border-radius:9px}.actions button{min-width:0;min-height:32px;padding:5px 3px;border-color:transparent;background:transparent;border-radius:6px;font-size:13px;white-space:nowrap}.actions button:hover{background:#fff;box-shadow:0 1px 4px #20334614}.actions button[aria-pressed="true"]{background:#e3f1f2;box-shadow:inset 0 0 0 1px #087e8b}.actions [data-restore]:hover{color:#973c2a;background:#fff3f0}.palette{display:flex;gap:6px;flex-wrap:wrap;width:100%;padding:0 2px;align-items:center}.palette-label{width:100%;font-size:11px;line-height:1.4;color:#687c85;letter-spacing:.04em}.swatch{width:30px;height:27px;padding:0;border-color:transparent;border-radius:6px}.swatch:hover{box-shadow:0 0 0 2px #fff,0 0 0 3px #9fc4ca}.swatch[aria-pressed="true"]{outline:2px solid #087e8b;outline-offset:1px}
-    .toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);padding:10px 18px;border-radius:9px;max-width:90vw}
-    .comment-view{position:fixed;pointer-events:auto;width:360px;max-width:calc(100vw - 16px);max-height:min(280px,calc(100vh - 16px));overflow:auto;padding:12px 14px;border:1px solid #c9dcdf;border-left:3px solid #087e8b;border-radius:10px;background:#fff;color:#203346;box-shadow:0 12px 34px #20334626,0 2px 8px #20334612;font-size:13px;line-height:1.7;scrollbar-width:thin;scrollbar-color:#aac5c9 transparent}.comment-view .comment-math-display{margin:10px 0}.comment-view .comment-math-error{padding:2px 4px;border-radius:4px}
+    .toast{position:fixed;pointer-events:none;left:50%;bottom:25px;transform:translateX(-50%);padding:10px 18px;border-radius:9px;max-width:90vw}
+    .comment-view{position:fixed;pointer-events:auto;width:240px;max-width:calc(100vw - 16px);max-height:min(320px,calc(100vh - 16px));overflow:auto;overscroll-behavior:contain;padding:12px 14px;border:1px solid #c9dcdf;border-left:3px solid #087e8b;border-radius:10px;background:#fff;color:#203346;box-shadow:0 12px 34px #20334626,0 2px 8px #20334612;font-size:13px;line-height:1.7;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#aac5c9 transparent}.comment-view .comment-math-display{margin:10px 0}.comment-view .comment-math-error{padding:2px 4px;border-radius:4px}
     .swatch{position:relative}.swatch[aria-pressed="true"]::after{content:'✓';position:absolute;right:-3px;top:-6px;border-radius:50%;background:#fff;color:#203346;font-size:11px;line-height:14px;width:14px;text-align:center;box-shadow:0 1px 3px #20334626}.more,.more:hover{background:conic-gradient(#ff9292,#ffdf79,#9bdfad,#8bcfff,#c9a2ed,#ff9292);color:#203346;font-size:20px;font-weight:700;text-shadow:0 1px 2px #fff}.expanded{width:100%;border-top:1px solid #e1e9ea;padding:10px 2px 0}.expanded-title{font-size:12px;color:#59717d;margin-bottom:7px}.color-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:7px 0 10px}.color-grid .swatch{width:100%;max-width:30px;min-width:0;justify-self:center}.recent{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 12px}.custom{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.custom label{font-size:12px}.custom input[type=color]{width:30px;height:29px;border:1px solid #c8d7df;background:#fff;border-radius:5px;padding:1px;cursor:pointer}.custom input[type=text]{min-width:0;width:91px;border:1px solid #c8d7df;padding:5px;border-radius:5px;color:#203346;background:#fff;font-family:Consolas,monospace}.color-error{font-size:12px;color:#a62b38;margin-top:5px}
-    [data-comment].has-comment{border-color:#9fc4ca;background:#e3f1f2;color:#076570;font-weight:700}.comment-editor{width:100%;border-top:1px solid #e1e9ea;padding:11px 2px 0}.comment-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.comment-heading strong{font-size:14px}.comment-heading span{font-size:11px;color:#687c85}.comment-quote{margin:8px 0;padding:6px 9px;border-left:3px solid #76b7bf;border-radius:0 5px 5px 0;background:#f4f8f8;color:#59717d;font-size:12px;max-height:60px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.comment-editor textarea{display:block;width:100%;min-height:88px;max-height:220px;resize:vertical;border:1px solid #c3d5d9;border-radius:8px;padding:8px 9px;color:#203346;background:#fff;line-height:1.6}.comment-editor textarea:focus{border-color:#087e8b}.comment-preview-label{font-size:11px;color:#687c85;margin:8px 0 4px}.comment-preview{min-height:38px;max-height:180px;overflow:auto;padding:8px 10px;background:#f4f8f8;border:1px solid #e7eeee;border-radius:8px;overflow-wrap:anywhere}.comment-text{white-space:pre-wrap}.comment-math{display:inline-block;max-width:100%;vertical-align:middle}.comment-math-display{display:block;overflow-x:auto;margin:8px 0;text-align:center}.comment-math-error{color:#a62b38;background:#fff0ed;white-space:pre-wrap}.comment-error{color:#a62b38;font-size:12px;margin-top:5px}.comment-actions{display:flex;gap:6px;margin-top:9px}.comment-actions [data-save-comment]{background:#087e8b;border-color:#087e8b;color:#fff}.comment-actions [data-save-comment]:hover{background:#076570}.comment-actions [data-delete-comment]{color:#a62b38}.comment-actions [data-cancel-comment]{margin-left:auto}
-    .toolbar.comment-open{flex-wrap:nowrap;flex-direction:column;align-items:stretch;overflow:hidden}.comment-open>.actions{flex:0 0 auto}.comment-open>.palette{display:none}.comment-open>.comment-editor{flex:1 1 auto;min-height:0;max-height:calc(100vh - 96px);display:flex;flex-direction:column;overflow:hidden}.comment-open .comment-heading,.comment-open .comment-preview-label,.comment-open .comment-error,.comment-open .comment-actions{flex-shrink:0}.comment-open .comment-quote{flex:0 1 auto;min-height:0}.comment-open textarea{flex:0 1 130px;min-height:64px;max-height:160px}.comment-open .comment-preview{flex:1 1 120px;min-height:48px;max-height:none}.comment-open .comment-actions{margin-top:8px;padding-top:8px;border-top:1px solid #e1e9ea;background:#fff}
-    @media(max-height:520px){.comment-open .comment-quote,.comment-open .comment-heading span{display:none}.comment-open textarea{min-height:52px}.comment-open .comment-preview{min-height:36px}}
+    [data-comment].has-comment{border-color:#9fc4ca;background:#e3f1f2;color:#076570;font-weight:700}.comment-dialog{position:fixed;pointer-events:auto;display:flex;flex-direction:column;width:min(500px,calc(100vw - 24px));height:min(620px,calc(100vh - 24px));max-height:calc(100vh - 24px);overflow:hidden;border:1px solid #c9dcdf;border-radius:16px;background:#fff;color:#203346;box-shadow:0 24px 70px #20334630,0 4px 16px #20334614}.comment-editor{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;overflow:hidden}.comment-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:17px 18px 0;flex-shrink:0}.comment-heading strong{display:block;font-size:17px;line-height:1.4;letter-spacing:.02em}.comment-heading span{display:block;margin-top:2px;font-size:11px;color:#687c85}.comment-close{width:30px;height:30px;padding:0;border-color:transparent;background:#f1f5f5;color:#59717d;font:22px/28px "Segoe UI",sans-serif}.comment-quote{flex:0 1 auto;min-height:0;margin:12px 18px 0;padding:8px 11px;border-left:3px solid #76b7bf;border-radius:0 6px 6px 0;background:#f4f8f8;color:#59717d;font-size:12px;max-height:72px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.comment-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;flex-shrink:0;margin:14px 18px 0;padding:3px;border:1px solid #e1e9ea;border-radius:9px;background:#f1f5f5}.comment-mode-switch button{min-height:32px;padding:5px 12px;border-color:transparent;background:transparent;color:#687c85;font-size:13px}.comment-mode-switch button[aria-selected="true"]{border-color:#c9dcdf;background:#fff;color:#076570;font-weight:700;box-shadow:0 1px 4px #20334612}.comment-workspace{display:flex;flex:1 1 230px;flex-direction:column;min-height:150px;margin:12px 18px 0;overflow:hidden}.comment-editor textarea{display:block;flex:1 1 auto;width:100%;min-height:180px;max-height:none;resize:none;border:1px solid #c3d5d9;border-radius:10px;padding:12px 13px;color:#203346;background:#fff;line-height:1.75;scrollbar-width:thin;scrollbar-color:#aac5c9 transparent}.comment-editor textarea:focus{border-color:#087e8b}.comment-preview{flex:1 1 auto;min-height:180px;max-height:none;overflow:auto;padding:12px 14px;background:#f8fafa;border:1px solid #e1e9ea;border-radius:10px;line-height:1.75;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:#aac5c9 transparent}.comment-preview.is-empty{display:grid;place-items:center;color:#687c85;text-align:center}.comment-text{white-space:pre-wrap}.comment-math{display:inline-block;max-width:100%;vertical-align:middle}.comment-math-display{display:block;overflow-x:auto;margin:10px 0;text-align:center}.comment-math-error{color:#a62b38;background:#fff0ed;white-space:pre-wrap}.comment-error{flex-shrink:0;margin:8px 18px 0;color:#a62b38;font-size:12px}.comment-footer{flex-shrink:0;margin-top:12px;padding:12px 18px 16px;border-top:1px solid #e1e9ea;background:#fff}.comment-format-hint{margin-bottom:9px;color:#687c85;font-size:11px}.comment-actions{display:flex;align-items:center;gap:7px}.comment-actions button{min-height:34px}.comment-actions [data-save-comment]{background:#087e8b;border-color:#087e8b;color:#fff}.comment-actions [data-save-comment]:hover{background:#076570}.comment-actions [data-delete-comment]{color:#a62b38}.comment-actions [data-cancel-comment]{margin-left:auto}
+    @media(max-width:520px){.comment-dialog{width:calc(100vw - 16px);height:calc(100vh - 16px);max-height:calc(100vh - 16px);border-radius:13px}.comment-heading{padding:14px 14px 0}.comment-quote,.comment-mode-switch,.comment-workspace{margin-left:14px;margin-right:14px}.comment-error{margin-left:14px;margin-right:14px}.comment-footer{padding:11px 14px 14px}.comment-format-hint{display:none}}
+    @media(max-height:520px){.comment-heading{padding-top:12px}.comment-heading span,.comment-format-hint{display:none}.comment-quote{max-height:44px;margin-top:8px}.comment-mode-switch{margin-top:9px}.comment-workspace{flex-basis:130px;min-height:90px;margin-top:9px}.comment-editor textarea,.comment-preview{min-height:90px}.comment-footer{margin-top:9px;padding-top:9px;padding-bottom:10px}}
     @media(prefers-reduced-motion:reduce){button{transition:none}}
     </style>
-    <div class="toolbar" hidden role="toolbar" aria-label="文字编辑"><div class="actions" role="group" aria-label="文字操作"><button data-highlight="true" title="Ctrl+Q">高亮</button><button data-bold="true" title="Ctrl+B"><b>加粗</b></button><button data-underline="true"><u>下划线</u></button><button data-comment="true" title="为选中文字添加批注和 TeX 公式">批注</button><button data-restore="true" title="清除选中文字上的插件样式">复原</button></div><div class="palette highlight-palette" role="group" aria-label="高亮颜色"><span class="palette-label">高亮颜色</span></div><div class="palette text-palette" role="group" aria-label="文字颜色"><span class="palette-label">文字颜色</span></div><section class="expanded" hidden aria-label="更多颜色"><div class="expanded-title"></div><div class="color-grid"></div><div class="palette-label">最近使用</div><div class="recent"></div><div class="custom"><label for="custom-color">自定义</label><input id="custom-color" type="color" aria-label="自定义颜色"><input id="hex-color" type="text" maxlength="7" placeholder="#RRGGBB" aria-label="HEX 色值" spellcheck="false"><button data-apply-hex="true">应用</button></div><div class="color-error" role="status" hidden></div></section><section class="comment-editor" hidden aria-label="批注编辑"><div class="comment-heading"><strong>批注</strong><span>$行内$ · $$块级$$ · TeX</span></div><blockquote class="comment-quote"></blockquote><textarea id="comment-input" maxlength="20000" placeholder="写下批注，公式如 $E=mc^2$" aria-label="批注内容" spellcheck="true"></textarea><div class="comment-preview-label">预览</div><div class="comment-preview"></div><div class="comment-error" role="status" hidden></div><div class="comment-actions"><button data-save-comment="true">保存批注</button><button data-delete-comment="true" hidden>删除批注</button><button data-cancel-comment="true">取消</button></div></section></div>
+    <div class="toolbar" hidden role="toolbar" aria-label="文字编辑"><div class="actions" role="group" aria-label="文字操作"><button data-highlight="true" title="Ctrl+Q">高亮</button><button data-bold="true" title="Ctrl+B"><b>加粗</b></button><button data-underline="true"><u>下划线</u></button><button data-comment="true" title="为选中文字添加批注和 TeX 公式">批注</button><button data-restore="true" title="清除选中文字上的插件样式">复原</button></div><div class="palette highlight-palette" role="group" aria-label="高亮颜色"><span class="palette-label">高亮颜色</span></div><div class="palette text-palette" role="group" aria-label="文字颜色"><span class="palette-label">文字颜色</span></div><section class="expanded" hidden aria-label="更多颜色"><div class="expanded-title"></div><div class="color-grid"></div><div class="palette-label">最近使用</div><div class="recent"></div><div class="custom"><label for="custom-color">自定义</label><input id="custom-color" type="color" aria-label="自定义颜色"><input id="hex-color" type="text" maxlength="7" placeholder="#RRGGBB" aria-label="HEX 色值" spellcheck="false"><button data-apply-hex="true">应用</button></div><div class="color-error" role="status" hidden></div></section></div>
+    <section class="comment-dialog" hidden role="dialog" aria-modal="false" aria-labelledby="comment-title"><div class="comment-editor"><div class="comment-heading"><div><strong id="comment-title">批注</strong><span>记录想法，也可以写下 TeX 公式</span></div><button class="comment-close" data-close-comment="true" aria-label="关闭批注" title="关闭">×</button></div><blockquote class="comment-quote"></blockquote><div class="comment-mode-switch" role="tablist" aria-label="批注显示模式"><button id="comment-edit-tab" role="tab" data-comment-mode="edit" aria-controls="comment-input" aria-selected="true">编辑</button><button id="comment-preview-tab" role="tab" data-comment-mode="preview" aria-controls="comment-preview" aria-selected="false" tabindex="-1">预览</button></div><div class="comment-workspace"><textarea id="comment-input" role="tabpanel" aria-labelledby="comment-edit-tab" maxlength="20000" placeholder="写下批注，公式如 $E=mc^2$" aria-label="批注内容" spellcheck="true"></textarea><div id="comment-preview" class="comment-preview" role="tabpanel" aria-labelledby="comment-preview-tab" hidden></div></div><div class="comment-error" role="status" hidden></div><div class="comment-footer"><div class="comment-format-hint">$行内$ · $$块级$$ · Ctrl+Enter 保存</div><div class="comment-actions"><button data-save-comment="true">保存批注</button><button data-delete-comment="true" hidden>删除批注</button><button data-cancel-comment="true">取消</button></div></div></div></section>
     <div class="comment-view" hidden role="tooltip"><div class="comment-view-content"></div></div>
     <div class="toast" hidden role="status" aria-live="polite"></div>`;
   document.documentElement.append(host);
@@ -29,7 +30,7 @@
   let notes = [], selected = null, currentURL = C.pageKey(location.href), busy = false, timer, toastTimer;
   let enabled = false, activationState = null, loadRevision = 0;
   let editingId = null, fontColor = null, currentTextColor = 'red';
-  let expandedKind = null;
+  let expandedKind = null, commentMode = 'edit';
   let commentHoverId = null, commentHoverTarget = null, commentHoverTimer, commentViewHideTimer;
   let recent = { highlight: [], text: [] };
   let preferences = C.normalizePreferences();
@@ -82,8 +83,8 @@
     button.title = hasComment ? '查看或编辑已有批注' : '为选中文字添加批注和 TeX 公式';
   }
   function closeComment() {
-    $('.comment-editor').hidden = true; $('.comment-error').hidden = true;
-    $('.toolbar').classList.remove('comment-open');
+    $('.comment-dialog').hidden = true; $('.comment-error').hidden = true;
+    if (selected && enabled) { $('.toolbar').hidden = false; fitToolbar(); }
   }
   function hideCommentView() {
     clearTimeout(commentHoverTimer); clearTimeout(commentViewHideTimer);
@@ -98,6 +99,7 @@
   function showCommentView(note, target) {
     const panel = $('.comment-view');
     globalThis.PageTintComments.render($('.comment-view-content'), note.note);
+    panel.style.width = Math.min(globalThis.PageTintComments.hoverWidth(note.note), Math.max(0, innerWidth - 16)) + 'px';
     panel.hidden = false;
     const rect = target.getBoundingClientRect(), width = panel.offsetWidth, height = panel.offsetHeight;
     panel.style.left = Math.max(8, Math.min(innerWidth - width - 8, rect.left)) + 'px';
@@ -122,21 +124,44 @@
   $('.comment-view').onmouseenter = () => clearTimeout(commentViewHideTimer);
   $('.comment-view').onmouseleave = hideCommentView;
   function previewComment() {
-    const errors = globalThis.PageTintComments.render($('.comment-preview'), $('#comment-input').value);
+    const value = $('#comment-input').value, preview = $('#comment-preview');
+    const errors = globalThis.PageTintComments.render(preview, value);
+    preview.classList.toggle('is-empty', !value.trim());
+    if (!value.trim()) preview.textContent = '暂无批注内容，切换到“编辑”开始撰写。';
     $('.comment-error').textContent = errors.length ? '公式无法渲染：' + errors[0].message : '';
     $('.comment-error').hidden = !errors.length;
     return errors;
   }
+  function fitCommentDialog(anchor) {
+    const dialog = $('.comment-dialog'), rect = dialog.getBoundingClientRect(), origin = anchor || rect;
+    dialog.style.left = Math.max(12, Math.min(origin.left, innerWidth - rect.width - 12)) + 'px';
+    dialog.style.top = Math.max(12, Math.min(origin.top, innerHeight - rect.height - 12)) + 'px';
+  }
+  function setCommentMode(mode, moveFocus = true) {
+    commentMode = mode === 'preview' ? 'preview' : 'edit';
+    const preview = commentMode === 'preview';
+    $('#comment-input').hidden = preview; $('#comment-preview').hidden = !preview;
+    shadow.querySelectorAll('[data-comment-mode]').forEach(button => {
+      const active = button.dataset.commentMode === commentMode;
+      button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1;
+    });
+    $('[data-save-comment]').hidden = preview;
+    $('[data-cancel-comment]').textContent = preview ? '关闭' : '取消';
+    $('.comment-format-hint').hidden = preview;
+    if (preview) previewComment(); else $('.comment-error').hidden = true;
+    fitCommentDialog();
+    if (moveFocus) $(`[data-comment-mode="${commentMode}"]`).focus();
+  }
   function openComment() {
     if (!selected) return;
-    hideCommentView(); closeColors();
-    const mark = commentMark();
+    hideCommentView(); closeColors(); clearTimeout(toastTimer); $('.toast').hidden = true;
+    const anchor = $('.toolbar').getBoundingClientRect(), mark = commentMark(), hasContent = Boolean(mark?.note.trim());
     $('#comment-input').value = mark?.note || '';
     $('.comment-quote').textContent = selected.exact;
-    $('[data-delete-comment]').hidden = !mark?.note;
-    $('.comment-editor').hidden = false;
-    $('.toolbar').classList.add('comment-open');
-    previewComment(); fitToolbar(); $('#comment-input').focus();
+    $('[data-delete-comment]').hidden = !hasContent;
+    $('.comment-dialog').hidden = false; $('.toolbar').hidden = true;
+    setCommentMode(hasContent ? 'preview' : 'edit', false); fitCommentDialog(anchor);
+    (hasContent ? $('[data-comment-mode="preview"]') : $('#comment-input')).focus();
   }
   async function saveComment() {
     const value = $('#comment-input').value.trim();
@@ -158,10 +183,15 @@
       await load(); updateCommentButton(); toast(`批注已删除 · ${preferences.shortcuts.undo} 撤销`);
     } finally { busy = false; }
   }
-  $('#comment-input').oninput = previewComment;
+  $('#comment-input').oninput = () => { if (commentMode === 'preview') previewComment(); else $('.comment-error').hidden = true; };
   $('#comment-input').onkeydown = event => {
     if (event.key === 'Escape') { event.preventDefault(); closeComment(); restoreSelection(selected); }
     if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); run(saveComment); }
+  };
+  $('.comment-mode-switch').onkeydown = event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    setCommentMode(event.key === 'Home' ? 'edit' : event.key === 'End' ? 'preview' : commentMode === 'edit' ? 'preview' : 'edit');
   };
   function fitToolbar() {
     const toolbar = $('.toolbar'), rect = toolbar.getBoundingClientRect();
@@ -380,14 +410,21 @@
     return document.designMode === 'on' || path.some(el => el instanceof Element &&
       (el.matches('input,textarea,select,[role="textbox"]') || el.isContentEditable));
   }
+  $('.comment-dialog').onmousedown = event => { if (!event.target.closest('textarea,label')) event.preventDefault(); };
+  $('.comment-dialog').onclick = event => run(async () => {
+    if (!enabled) return;
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.commentMode) { setCommentMode(button.dataset.commentMode); return; }
+    if (button.dataset.saveComment) { await saveComment(); return; }
+    if (button.dataset.deleteComment) { await deleteComment(); return; }
+    if (button.dataset.cancelComment || button.dataset.closeComment) { closeComment(); restoreSelection(selected); }
+  });
   $('.toolbar').onclick = event => run(async () => {
     if (!enabled) return;
     const button = event.target.closest('button');
     if (!button) return;
     if (button.dataset.comment) { openComment(); return; }
-    if (button.dataset.saveComment) { await saveComment(); return; }
-    if (button.dataset.deleteComment) { await deleteComment(); return; }
-    if (button.dataset.cancelComment) { closeComment(); restoreSelection(selected); return; }
     if (button.dataset.restore) { await restore(); return; }
     if (button.dataset.more) { openColors(button.dataset.more); return; }
     if (button.dataset.applyHex) { await applyHex(); return; }
@@ -415,7 +452,7 @@
     run(() => action === 'fontColor' ? applyColor('text', currentTextColor) : annotate(action === 'bold' ? { bold: true } : { color: highlightColor }));
   }, true);
   document.addEventListener('mouseover', event => {
-    if (!enabled || event.composedPath().includes(host)) return;
+    if (!enabled || !$('.comment-dialog').hidden || event.composedPath().includes(host)) return;
     const target = event.target instanceof Element ? event.target.closest('[data-pagetint-comment]') : null;
     if (target) queueCommentView(target); else scheduleHideCommentView();
   });
@@ -438,7 +475,7 @@
     fontColor = target.mark.fontColor || null;
     updatePalette(); updateCommentButton(); showAt(target.el.getBoundingClientRect());
   });
-  document.addEventListener('keyup', e => { if (e.key === 'Escape') { if (expandedKind) closeColors(); else if (!$('.comment-editor').hidden) closeComment(); else if (!$('.comment-view').hidden) hideCommentView(); else $('.toolbar').hidden = true; } else if (e.key === 'Shift') capture(); });
+  document.addEventListener('keyup', e => { if (e.key === 'Escape') { if (expandedKind) closeColors(); else if (!$('.comment-dialog').hidden) { closeComment(); restoreSelection(selected); } else if (!$('.comment-view').hidden) hideCommentView(); else $('.toolbar').hidden = true; } else if (e.key === 'Shift') capture(); });
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== 'local') return;
     if (changes[C.PREFERENCES]) {

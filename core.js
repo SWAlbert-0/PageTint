@@ -2,6 +2,7 @@
   'use strict';
   const PREFIX = 'course-note:';
   const PREFERENCES = 'pagetintPreferences';
+  const PAGE_DATA_VIEW = 'pagetintPageDataView';
   const DEFAULT_HOVER_DELAY = 2000;
   const DEFAULT_SHORTCUTS = Object.freeze({ bold: 'Ctrl+B', highlight: 'Ctrl+Q', fontColor: 'Alt+C', undo: 'Ctrl+Z' });
   const COLORS = Object.freeze({
@@ -57,6 +58,7 @@
     if (!event || event.metaKey || event.isComposing || ['Control', 'Alt', 'Shift', 'Meta'].includes(event.key)) return null;
     return formatShortcut([event.ctrlKey && 'Ctrl', event.altKey && 'Alt', event.shiftKey && 'Shift'].filter(Boolean).concat(event.key).join('+')) || null;
   }
+  function pageDataView(value) { return value === 'sites' ? 'sites' : 'pages'; }
   function normalizePreferences(value) {
     const shortcuts = { ...DEFAULT_SHORTCUTS };
     for (const action of Object.keys(DEFAULT_SHORTCUTS)) {
@@ -247,7 +249,18 @@
     }
     return [...pages.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.url.localeCompare(b.url));
   }
-  const api = { PREFIX, PREFERENCES, DEFAULT_HOVER_DELAY, DEFAULT_SHORTCUTS, COLORS, TEXT_COLORS, EXTRA_HIGHLIGHTS, EXTRA_TEXT_COLORS, normalizeHex, colorValue, recentColors, parseShortcut, formatShortcut, shortcutFromEvent, normalizePreferences, shortcut, createHistory, createId, pageKey, legacyPageKey, locate, validNote, groupPages, toggleStyle, updateMark, restoreChanges };
+  function groupSites(records) {
+    const sites = new Map();
+    for (const page of groupPages(records)) {
+      const url = new URL(page.url).origin;
+      if (!sites.has(url)) sites.set(url, { url, title: new URL(url).hostname, updatedAt: page.updatedAt, keys: [], comments: 0, marks: 0, pageCount: 0 });
+      const site = sites.get(url);
+      site.keys.push(...page.keys); site.comments += page.comments; site.marks += page.keys.length; site.pageCount++;
+      if (page.updatedAt > site.updatedAt) site.updatedAt = page.updatedAt;
+    }
+    return [...sites.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.url.localeCompare(b.url));
+  }
+  const api = { PREFIX, PREFERENCES, PAGE_DATA_VIEW, DEFAULT_HOVER_DELAY, DEFAULT_SHORTCUTS, COLORS, TEXT_COLORS, EXTRA_HIGHLIGHTS, EXTRA_TEXT_COLORS, normalizeHex, colorValue, recentColors, parseShortcut, formatShortcut, shortcutFromEvent, normalizePreferences, pageDataView, shortcut, createHistory, createId, pageKey, legacyPageKey, locate, validNote, groupPages, groupSites, toggleStyle, updateMark, restoreChanges };
   root.PageTint = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(globalThis);

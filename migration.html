@@ -9,13 +9,22 @@
   <div class="shell">
     <header class="site-header"><div class="brand"><img src="icons/icon.svg" alt="" width="38" height="38"><div class="brand-name">PageTint<span>页彩</span></div></div><span class="local-badge">全程本地处理</span></header>
     <main>
-      <div class="page-heading"><h1>设置</h1><p>调整阅读交互，或把阅读痕迹安全地带到另一处安装。</p></div>
+      <div class="page-heading"><h1>设置</h1><p>调整阅读交互，管理页面数据，或把阅读痕迹安全地带到另一处安装。</p></div>
       <section class="preferences-panel" aria-labelledby="preferences-title">
         <div class="preferences-heading"><div><h2 id="preferences-title">阅读与批注</h2><p>保存后应用到已打开的文章，并包含在完整备份中。</p></div><span class="preferences-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 4v6M6 14v6"/></svg></span></div>
         <div class="preference-row"><div><label for="comment-hover-delay">批注悬停显示时间</label><p>鼠标在带批注的原文上停留指定时间后，显示只读批注。</p></div><select id="comment-hover-delay"><option value="500">0.5 秒</option><option value="1000">1 秒</option><option value="1500">1.5 秒</option><option value="2000">2 秒（默认）</option><option value="3000">3 秒</option><option value="5000">5 秒</option><option value="10000">10 秒</option><option value="0">关闭悬停显示</option></select></div>
         <div class="shortcut-settings"><div class="shortcut-heading"><h3>网页编辑快捷键</h3><p>点击组合键，再按下新的按键；按 Escape 取消录入。</p></div><div class="shortcut-grid"><div class="shortcut-item"><span>加粗选中文字</span><button type="button" class="shortcut-key" data-shortcut="bold" aria-label="设置加粗快捷键"></button></div><div class="shortcut-item"><span>使用当前高亮色</span><button type="button" class="shortcut-key" data-shortcut="highlight" aria-label="设置高亮快捷键"></button></div><div class="shortcut-item"><span>使用当前文字颜色</span><button type="button" class="shortcut-key" data-shortcut="fontColor" aria-label="设置文字颜色快捷键"></button></div><div class="shortcut-item"><span>撤销上一步编辑</span><button type="button" class="shortcut-key" data-shortcut="undo" aria-label="设置撤销快捷键"></button></div></div><p class="shortcut-help">需包含 Ctrl 或 Alt，可使用 Shift。请勿覆盖复制、粘贴、关闭标签页等浏览器快捷键。</p></div>
         <div class="settings-actions"><button id="save-preferences" class="button button-primary">保存阅读设置</button><button id="reset-preferences" class="button button-secondary">恢复默认</button></div>
         <p id="settings-status" class="settings-status" role="status" aria-live="polite"></p>
+      </section>
+      <div class="section-intro"><h2>页面数据</h2><p>按原页面逐条管理，或把同一网站的学习记录聚合在一起。</p></div>
+      <section class="pages-panel" aria-labelledby="pages-title">
+        <div class="pages-toolbar"><div><h2 id="pages-title">已保存的阅读痕迹</h2><p id="pages-summary" aria-live="polite">正在读取页面数据…</p></div><div class="page-view-switch" role="group" aria-label="页面数据展示方式"><button type="button" data-page-view="pages" aria-pressed="true">按页面展开</button><button type="button" data-page-view="sites" aria-pressed="false">按网站聚合</button></div></div>
+        <p id="page-view-description" class="page-view-description"></p>
+        <div id="pages" aria-label="已保存的页面"></div>
+        <nav id="pagination" class="pagination" aria-label="页面数据分页" hidden><button type="button" id="page-prev">上一页</button><span id="page-position" aria-live="polite">第 1 / 1 页</span><button type="button" id="page-next">下一页</button></nav>
+        <p id="delete-help" class="delete-help">删除操作需要再次确认，且无法通过撤销恢复。</p>
+        <p id="pages-status" class="status" role="status" aria-live="polite"></p>
       </section>
       <div class="section-intro"><h2>备份与迁移</h2><p>更换加载目录、浏览器配置或电脑时，保留全部标记与设置。</p></div>
       <section class="storage-panel" aria-labelledby="storage-title">
@@ -28,7 +37,7 @@
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg></div>
           <h2 id="backup-title">下载完整备份</h2>
           <p class="card-description">将所有页面标记和设置，保存为一份本地 JSON 文件。</p>
-          <p class="card-detail">包含高亮、文字样式、批注、最近颜色、悬停时间和快捷键。</p>
+          <p class="card-detail">包含高亮、文字样式、批注、最近颜色、阅读偏好和页面展示方式。</p>
           <button id="backup" class="button button-primary">下载数据备份<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15m-5-5 5 5 5-5"/></svg></button>
           <p class="action-note">Markdown 导出用于阅读，不能替代完整备份。</p>
         </section>

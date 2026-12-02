@@ -58,3 +58,12 @@ test('公式语法错误显示原始 TeX 并返回保存前提示', () => {
     assert.equal(container.querySelector('math'), null);
   } finally { dom.window.close(); }
 });
+
+test('批注浮层按内容长度分级调整宽度并限制最大尺寸', () => {
+  assert.equal(Comments.hoverWidth('短批注'), 240);
+  assert.equal(Comments.hoverWidth('一段中等长度的批注。'.repeat(6)), 320);
+  assert.equal(Comments.hoverWidth('长批注。'.repeat(40)), 380);
+  assert.equal(Comments.hoverWidth('长批注。'.repeat(200)), 420);
+  assert.equal(Comments.hoverWidth('$$x^2$$'), 320);
+  assert.equal(Comments.hoverWidth('plain English text'), 240);
+});

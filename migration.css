@@ -32,6 +32,40 @@ h1 { font-size: clamp(24px, 3vw, 30px); line-height: 1.4; font-weight: 650; lett
 .settings-status { font-size: 11px; margin-top: 10px; color: var(--muted); }
 .settings-status[data-kind="success"] { color: #276547; }
 .settings-status[data-kind="error"] { color: #973c2a; }
+.pages-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; box-shadow: 0 3px 12px #203a4006; }
+.pages-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.pages-toolbar h2 { font-size: 18px; font-weight: 650; letter-spacing: -.2px; }
+#pages-summary { color: var(--muted); font-size: 11px; margin-top: 5px; }
+.page-view-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: #f1f5f5; flex-shrink: 0; }
+.page-view-switch button { min-height: 34px; padding: 6px 12px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; }
+.page-view-switch button:hover { color: var(--ink); background: #fff; }
+.page-view-switch button[aria-pressed="true"] { border-color: #c9dcdf; background: #fff; color: var(--teal-dark); font-weight: 650; box-shadow: 0 1px 4px #203a4010; }
+.page-view-switch button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.page-view-description { color: var(--muted); font-size: 11px; padding: 15px 0; border-bottom: 1px solid #e7eeee; }
+#pages { display: grid; gap: 10px; margin-top: 15px; }
+.page { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 0; padding: 14px 15px; background: #f8fafa; border: 1px solid #e3ebeb; border-radius: 10px; }
+.page.is-confirming { background: #fff8f5; border-color: #edc8bf; }
+.page-body { min-width: 0; }
+.page a { display: block; color: var(--ink); font-size: 13px; font-weight: 650; line-height: 1.55; text-decoration: none; overflow-wrap: anywhere; }
+.page a:hover { color: var(--teal-dark); text-decoration: underline; text-decoration-color: #8dc2c7; text-underline-offset: 3px; }
+.url { color: #74878a; font-size: 10.5px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; margin-top: 4px; }
+.meta { color: var(--muted); font-size: 10.5px; margin-top: 6px; }
+.page-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.delete-page, .cancel-delete { min-height: 32px; padding: 5px 10px; border-radius: 7px; background: #fff; font-size: 11px; cursor: pointer; }
+.delete-page { border: 1px solid #e3c9c1; color: #936056; }
+.delete-page:hover:not(:disabled) { background: #fff0ed; color: #a53423; }
+.is-confirming .delete-page { border-color: #a64b36; background: #a64b36; color: #fff; }
+.cancel-delete { border: 1px solid #c8d7df; color: var(--ink); }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; padding-top: 15px; border-top: 1px solid #e7eeee; }
+.pagination[hidden] { display: none; }
+.pagination button { min-width: 72px; min-height: 32px; padding: 5px 11px; border: 1px solid #c5d6d8; border-radius: 7px; background: #fff; color: var(--teal-dark); font-size: 11px; cursor: pointer; }
+.pagination button:hover:not(:disabled) { background: var(--wash); border-color: var(--teal); }
+.pagination button:disabled { opacity: .45; cursor: default; }
+#page-position { min-width: 86px; color: var(--muted); font: 11px "Segoe UI", "Microsoft YaHei UI", sans-serif; text-align: center; }
+.delete-help { color: #7a8c8f; font-size: 10px; margin-top: 12px; }
+.empty { padding: 24px 16px; background: #f7f9f9; border: 1px dashed #cfdddd; border-radius: 9px; text-align: center; }
+.empty strong { display: block; font-size: 12.5px; font-weight: 650; margin-bottom: 5px; }
+.empty p { color: var(--muted); font-size: 11px; }
 .section-intro { padding: 30px 0 18px; }
 .storage-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin-bottom: 20px; }
 .storage-overview { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -80,6 +114,11 @@ footer svg { width: 15px; height: 15px; margin-top: 2px; }
   .shortcut-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .shortcut-item > span { margin: 0; }
   .shortcut-key { width: 150px; }
+  .pages-panel { padding: 18px; }
+  .pages-toolbar { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .page-view-switch { width: 100%; }
+  .page { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .page-actions { align-self: flex-end; }
   .storage-panel { padding: 18px; }
   .action-grid { grid-template-columns: 1fr; gap: 14px; }
   .action-card { padding: 22px; }

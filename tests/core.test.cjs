@@ -140,6 +140,29 @@ test('数据管理按完整页面地址聚合，删除键只属于对应页面',
   assert.equal(records.highlightColor, 'pink');
   assert.deepEqual(C.groupPages({}), []);
 });
+test('网站聚合保留原页面记录，rethink.fun 归到站点首页并统计页面与批注', () => {
+  const base = { title: '深度学习', note: '', color: 'yellow', bold: false, createdAt: '2026', anchor: { exact: '正文', start: 0, prefix: '', suffix: '' } };
+  const records = {
+    'course-note:r1': { ...base, id: 'r1', url: 'https://www.rethink.fun/deep-learning/chapter1/#one', note: '第一章批注', updatedAt: '2026-01-01' },
+    'course-note:r2': { ...base, id: 'r2', url: 'https://www.rethink.fun/deep-learning/chapter1/#two', updatedAt: '2026-01-02' },
+    'course-note:r3': { ...base, id: 'r3', url: 'https://www.rethink.fun/deep-learning/chapter2/', note: '第二章批注', updatedAt: '2026-01-03' },
+    'course-note:other': { ...base, id: 'other', url: 'https://example.com/article', updatedAt: '2026-01-04' },
+    'course-note:bad': { id: 'bad' }
+  };
+  const copy = structuredClone(records), sites = C.groupSites(records), rethink = sites.find(site => site.url === 'https://www.rethink.fun');
+  assert.equal(sites.length, 2);
+  assert.equal(rethink.title, 'www.rethink.fun');
+  assert.equal(rethink.pageCount, 2);
+  assert.equal(rethink.marks, 3);
+  assert.equal(rethink.comments, 2);
+  assert.deepEqual(rethink.keys, ['course-note:r3', 'course-note:r1', 'course-note:r2']);
+  assert.equal(sites.find(site => site.url === 'https://example.com').pageCount, 1);
+  assert.equal(C.groupPages(records).length, 3);
+  assert.deepEqual(records, copy);
+  assert.equal(C.pageDataView('sites'), 'sites');
+  assert.equal(C.pageDataView('pages'), 'pages');
+  assert.equal(C.pageDataView('invalid'), 'pages');
+});
 test('扩展色板、自定义 HEX 与高亮透明度兼容旧颜色', () => {
   assert.equal(C.EXTRA_HIGHLIGHTS.length, 24);
   assert.equal(C.EXTRA_TEXT_COLORS.length, 24);
